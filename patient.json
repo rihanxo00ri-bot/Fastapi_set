@@ -1,0 +1,340 @@
+[
+  {
+    "patient_id": "P-1001",
+    "first_name": "Aarav",
+    "last_name": "Sharma",
+    "age": 34,
+    "gender": "Male",
+    "blood_group": "O+",
+    "contact": {
+      "phone": "+91-9876543210",
+      "email": "aarav.sharma@example.com",
+      "city": "Mumbai"
+    },
+    "admission": {
+      "admission_date": "2026-10-12",
+      "department": "Cardiology",
+      "room_number": 304,
+      "status": "Admitted"
+    },
+    "vital_signs": {
+      "blood_pressure": "120/80",
+      "heart_rate_bpm": 72,
+      "temperature_celsius": 36.8
+    },
+    "medical_history": ["Hypertension"],
+    "allergies": ["Penicillin"]
+  },
+  {
+    "patient_id": "P-1002",
+    "first_name": "Priya",
+    "last_name": "Patel",
+    "age": 28,
+    "gender": "Female",
+    "blood_group": "A+",
+    "contact": {
+      "phone": "+91-9876543211",
+      "email": "priya.patel@example.com",
+      "city": "Ahmedabad"
+    },
+    "admission": {
+      "admission_date": "2026-10-25",
+      "department": "Orthopedics",
+      "room_number": 108,
+      "status": "Discharged"
+    },
+    "vital_signs": {
+      "blood_pressure": "115/75",
+      "heart_rate_bpm": 68,
+      "temperature_celsius": 37.0
+    },
+    "medical_history": ["Fractured Tibia"],
+    "allergies": []
+  },
+  {
+    "patient_id": "P-1003",
+    "first_name": "Rohan",
+    "last_name": "Verma",
+    "age": 45,
+    "gender": "Male",
+    "blood_group": "B-",
+    "contact": {
+      "phone": "+91-9876543212",
+      "email": "rohan.verma@example.com",
+      "city": "Delhi"
+    },
+    "admission": {
+      "admission_date": "2026-10-30",
+      "department": "Endocrinology",
+      "room_number": 215,
+      "status": "Admitted"
+    },
+    "vital_signs": {
+      "blood_pressure": "135/88",
+      "heart_rate_bpm": 80,
+      "temperature_celsius": 36.6
+    },
+    "medical_history": ["Type 2 Diabetes"],
+    "allergies": ["Sulfa drugs"]
+  },
+  {
+    "patient_id": "P-1004",
+    "first_name": "Ananya",
+    "last_name": "Iyer",
+    "age": 19,
+    "gender": "Female",
+    "blood_group": "AB+",
+    "contact": {
+      "phone": "+91-9876543213",
+      "email": "ananya.iyer@example.com",
+      "city": "Chennai"
+    },
+    "admission": {
+      "admission_date": "2026-10-18",
+      "department": "Gastroenterology",
+      "room_number": 402,
+      "status": "Discharged"
+    },
+    "vital_signs": {
+      "blood_pressure": "110/70",
+      "heart_rate_bpm": 75,
+      "temperature_celsius": 38.2
+    },
+    "medical_history": ["Acute Gastritis"],
+    "allergies": ["Lactose"]
+  },
+  {
+    "patient_id": "P-1005",
+    "first_name": "Vikram",
+    "last_name": "Singh",
+    "age": 62,
+    "gender": "Male",
+    "blood_group": "O-",
+    "contact": {
+      "phone": "+91-9876543214",
+      "email": "vikram.singh@example.com",
+      "city": "Jaipur"
+    },
+    "admission": {
+      "admission_date": "2026-10-01",
+      "department": "Pulmonology",
+      "room_number": 501,
+      "status": "Admitted"
+    },
+    "vital_signs": {
+      "blood_pressure": "140/90",
+      "heart_rate_bpm": 84,
+      "temperature_celsius": 37.1
+    },
+    "medical_history": ["COPD", "Asthma"],
+    "allergies": ["Dust", "Pollen"]
+  },
+  {
+    "patient_id": "P-1006",
+    "first_name": "Sneha",
+    "last_name": "Kulkarni",
+    "age": 51,
+    "gender": "Female",
+    "blood_group": "A-",
+    "contact": {
+      "phone": "+91-9876543215",
+      "email": "sneha.k@example.com",
+      "city": "Pune"
+    },
+    "admission": {
+      "admission_date": "2026-10-22",
+      "department": "Neurology",
+      "room_number": 312,
+      "status": "Admitted"
+    },
+    "vital_signs": {
+      "blood_pressure": "128/82",
+      "heart_rate_bpm": 70,
+      "temperature_celsius": 36.7
+    },
+    "medical_history": ["Chronic Migraine"],
+    "allergies": []
+  },
+  {
+    "patient_id": "P-1007",
+    "first_name": "Kabir",
+    "last_name": "Nair",
+    "age": 12,
+    "gender": "Male",
+    "blood_group": "B+",
+    "contact": {
+      "phone": "+91-9876543216",
+      "email": "parents.nair@example.com",
+      "city": "Kochi"
+    },
+    "admission": {
+      "admission_date": "2026-10-29",
+      "department": "Pediatrics",
+      "room_number": 104,
+      "status": "Admitted"
+    },
+    "vital_signs": {
+      "blood_pressure": "105/65",
+      "heart_rate_bpm": 90,
+      "temperature_celsius": 38.5
+    },
+    "medical_history": ["Viral Fever"],
+    "allergies": ["Peanuts"]
+  },
+  {
+    "patient_id": "P-1008",
+    "first_name": "Meera",
+    "last_name": "Deshmukh",
+    "age": 40,
+    "gender": "Female",
+    "blood_group": "AB-",
+    "contact": {
+      "phone": "+91-9876543217",
+      "email": "meera.d@example.com",
+      "city": "Nagpur"
+    },
+    "admission": {
+      "admission_date": "2026-10-15",
+      "department": "Dermatology",
+      "room_number": 202,
+      "status": "Discharged"
+    },
+    "vital_signs": {
+      "blood_pressure": "118/76",
+      "heart_rate_bpm": 74,
+      "temperature_celsius": 36.5
+    },
+    "medical_history": ["Psoriasis"],
+    "allergies": ["Latex"]
+  },
+  {
+    "patient_id": "P-1009",
+    "first_name": "Arjun",
+    "last_name": "Reddy",
+    "age": 29,
+    "gender": "Male",
+    "blood_group": "O+",
+    "contact": {
+      "phone": "+91-9876543218",
+      "email": "arjun.reddy@example.com",
+      "city": "Hyderabad"
+    },
+    "admission": {
+      "admission_date": "2026-10-27",
+      "department": "General Surgery",
+      "room_number": 410,
+      "status": "Admitted"
+    },
+    "vital_signs": {
+      "blood_pressure": "122/78",
+      "heart_rate_bpm": 76,
+      "temperature_celsius": 37.2
+    },
+    "medical_history": ["Appendicitis"],
+    "allergies": []
+  },
+  {
+    "patient_id": "P-1010",
+    "first_name": "Pooja",
+    "last_name": "Gupta",
+    "age": 36,
+    "gender": "Female",
+    "blood_group": "A+",
+    "contact": {
+      "phone": "+91-9876543219",
+      "email": "pooja.gupta@example.com",
+      "city": "Lucknow"
+    },
+    "admission": {
+      "admission_date": "2026-10-10",
+      "department": "Nephrology",
+      "room_number": 308,
+      "status": "Discharged"
+    },
+    "vital_signs": {
+      "blood_pressure": "130/85",
+      "heart_rate_bpm": 82,
+      "temperature_celsius": 36.9
+    },
+    "medical_history": ["Kidney Stones"],
+    "allergies": ["Ibuprofen"]
+  },
+  {
+    "patient_id": "P-1011",
+    "first_name": "Dev",
+    "last_name": "Choudhury",
+    "age": 58,
+    "gender": "Male",
+    "blood_group": "B+",
+    "contact": {
+      "phone": "+91-9876543220",
+      "email": "dev.c@example.com",
+      "city": "Kolkata"
+    },
+    "admission": {
+      "admission_date": "2026-10-20",
+      "department": "Cardiology",
+      "room_number": 306,
+      "status": "Admitted"
+    },
+    "vital_signs": {
+      "blood_pressure": "145/92",
+      "heart_rate_bpm": 88,
+      "temperature_celsius": 37.0
+    },
+    "medical_history": ["Arrhythmia", "Hyperlipidemia"],
+    "allergies": ["Aspirin"]
+  },
+  {
+    "patient_id": "P-1012",
+    "first_name": "Kavya",
+    "last_name": "Bhat",
+    "age": 24,
+    "gender": "Female",
+    "blood_group": "O+",
+    "contact": {
+      "phone": "+91-9876543221",
+      "email": "kavya.bhat@example.com",
+      "city": "Bengaluru"
+    },
+    "admission": {
+      "admission_date": "2026-10-31",
+      "department": "ENT",
+      "room_number": 112,
+      "status": "Admitted"
+    },
+    "vital_signs": {
+      "blood_pressure": "112/74",
+      "heart_rate_bpm": 71,
+      "temperature_celsius": 37.6
+    },
+    "medical_history": ["Acute Tonsillitis"],
+    "allergies": []
+  },
+  {
+    "patient_id": "P-1013",
+    "first_name": "Siddharth",
+    "last_name": "Joshi",
+    "age": 47,
+    "gender": "Male",
+    "blood_group": "A-",
+    "contact": {
+      "phone": "+91-9876543222",
+      "email": "sid.joshi@example.com",
+      "city": "Indore"
+    },
+    "admission": {
+      "admission_date": "2026-10-05",
+      "department": "Oncology",
+      "room_number": 504,
+      "status": "Discharged"
+    },
+    "vital_signs": {
+      "blood_pressure": "124/80",
+      "heart_rate_bpm": 76,
+      "temperature_celsius": 36.4
+    },
+    "medical_history": ["Thyroid Nodule"],
+    "allergies": ["Contrast Dye"]
+  }
+]
