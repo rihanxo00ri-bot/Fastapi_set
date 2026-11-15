@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos & Co. | Luxury Timepieces</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="logo">CHRONOS & CO.</div>
+        <nav>
+            <a href="#collection">Collection</a>
+            <a href="#featured">Featured</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Background Image -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="greeting">Hello, {{ name }}</span>
+            <h1 class="hero-title">Timeless Elegance, Crafted for Precision</h1>
+            <p class="hero-subtitle">Welcome to my first FastAPI application. Explore our exclusive curated selection of luxury timepieces.</p>
+            
+            {% if sale %}
+            <div class="sale-banner">
+                <span class="sale-tag">Special Offer</span>
+                <p>{{ sale }}</p>
+            </div>
+            {% endif %}
+
+            <div class="cta-group">
+                <a href="#collection" class="btn-primary">Explore Catalog</a>
+                <a href="#contact" class="btn-secondary">Inquire Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Watch Collection Grid Section -->
+    <section id="collection" class="collection-section">
+        <h2 class="section-title">Featured Timepieces</h2>
+        <p class="section-subtitle">Precision engineering meets minimalist design</p>
+
+      
+<div class="watch-grid">
+
+    {% for watch in watches %}
+
+        <div class="watch-card">
+
+            <div class="watch-img-container">
+
+                <img
+                    src="{{ watch.image }}"
+                    alt="{{ watch.name }}"
+                    class="watch-img"
+                >
+
+            </div>
+
+            <div class="watch-info">
+
+                <span class="watch-category">
+                    {{ watch.category }}
+                </span>
+
+                <h3 class="watch-name">
+                    {{ watch.name }}
+                </h3>
+
+                <p class="watch-price">
+                    ${{ watch.price }}
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+ 
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Chronos & Co. Powered by FastAPI.</p>
+    </footer>
+
+</body>
+</html>

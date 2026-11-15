@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModernShop - Your Ultimate Shopping Destination</title>
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="{{url_for('static', path='style/style.css
+    ')}}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Modern<span>Shop</span></a>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#products" class="nav-link">Shop</a>
+                <a href="#" class="nav-link">Categories</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="{{url_for('about')}}">about</a>
+                <a href="#" class="icon-btn"><i class="fa-solid fa-search"></i></a>
+                <a href="#" class="icon-btn"><i class="fa-solid fa-user"></i></a>
+                <a href="#" class="icon-btn cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Latest Trends & Collections</h1>
+            <p>Upgrade your lifestyle with our exclusive arrivals. Premium quality, unbeatable prices.</p>
+            <a href="#products" class="btn btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section container">
+        <div class="section-title">
+            <h2>Featured Products</h2>
+            <p>Handpicked items crafted for your everyday style.</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="badge sale">Sale</span>
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60" alt="Minimalist Watch">
+                    <button class="quick-add">Quick View</button>
+                </div>
+                <div class="product-info">
+                    <span class="category">Accessories</span>
+                    <h3>Minimalist Leather Watch</h3>
+                    <div class="price-box">
+                        <span class="current-price">$129.00</span>
+                        <span class="old-price">$159.00</span>
+                    </div>
+                    <button class="btn btn-outline">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60" alt="Wireless Headphones">
+                </div>
+                <div class="product-info">
+                    <span class="category">Electronics</span>
+                    <h3>Pro Wireless Headphones</h3>
+                    <div class="price-box">
+                        <span class="current-price">$249.00</span>
+                    </div>
+                    <button class="btn btn-outline">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="badge new">New</span>
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60" alt="Running Shoes">
+                    <button class="quick-add">Quick View</button>
+                </div>
+                <div class="product-info">
+                    <span class="category">Footwear</span>
+                    <h3>AeroStride Running Shoes</h3>
+                    <div class="price-box">
+                        <span class="current-price">$89.00</span>
+                    </div>
+                    <button class="btn btn-outline">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&auto=format&fit=crop&q=60" alt="VR Headset">
+                </div>
+                <div class="product-info">
+                    <span class="category">Gaming</span>
+                    <h3>Immersive VR Headset</h3>
+                    <div class="price-box">
+                        <span class="current-price">$399.00</span>
+                        <span class="old-price">$449.00</span>
+                    </div>
+                    <button class="btn btn-outline">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo">Modern<span>Shop</span></a>
+                <p>Bringing elegance and high-tech utility right to your doorstep globally.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#">Store Location</a>
+                <a href="#">Order Tracking</a>
+                <a href="#">Size Guide</a>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <a href="#">Contact Support</a>
+                <a href="#">Returns & Refunds</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ModernShop. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

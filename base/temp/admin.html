@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chronos Admin</title>
+</head>
+<body>
+
+    <h1>Manage Chronos & Co.</h1>
+
+    <h2>Add a new watch</h2>
+
+    <form action="/admin/watches" method="POST">
+
+        <label>Watch name:</label>
+        <input
+            type="text"
+            name="name"
+            required
+        >
+
+        <br><br>
+
+        <label>Category:</label>
+        <input
+            type="text"
+            name="category"
+            required
+        >
+
+        <br><br>
+
+        <label>Price:</label>
+        <input
+            type="number"
+            name="price"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <br><br>
+
+        <label>Image URL:</label>
+        <input
+            type="url"
+            name="image"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Add Watch
+        </button>
+
+    </form>
+
+    <a href="/">View Store</a>
+
+</body>
+</html>

@@ -13,7 +13,7 @@ def load_data():
     return data
 
 
-@app.get('/patient/{patient_id}')
+@app.get('/patient/{patient_id}')# this pateint id in dict is path param 
 def view_patient(patient_id :str):
     data = load_data()
 
