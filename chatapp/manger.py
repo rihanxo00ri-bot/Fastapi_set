@@ -46,3 +46,14 @@ class ConnectionManager:
                 await connection.send_json(payload)
             except Exception:
                 self.disconnect(uid)
+
+    async def send_personal_json(self, target_user: str, payload: dict) -> bool:
+        websocket = self.active_connections.get(target_user)
+        if not websocket:
+            return False
+        try:
+            await websocket.send_json(payload)
+            return True
+        except Exception:
+            self.disconnect(target_user)
+            return False             
