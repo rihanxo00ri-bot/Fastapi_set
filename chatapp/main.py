@@ -8,11 +8,7 @@ manager = ConnectionManager()
 
 @app.get("/health")
 def health():
-    return {
-        "Health": "Good",
-        "status": "200",
-        "server": "Live",
-    }
+    return {"Health": "Good", "status": "200", "server": "Live"}
 
 
 html = """
@@ -35,8 +31,8 @@ html = """
         }
         .chat-card {
             width: 100%;
-            max-width: 480px;
-            height: 620px;
+            max-width: 500px;
+            height: 650px;
             background: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
@@ -46,7 +42,7 @@ html = """
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
         }
         .header {
-            padding: 16px 20px;
+            padding: 14px 18px;
             background: #0f172a;
             border-bottom: 1px solid #334155;
             display: flex;
@@ -62,6 +58,26 @@ html = """
             color: #cbd5e1;
         }
         .status.online { background: #064e3b; color: #6ee7b7; }
+        .online-bar {
+            display: none;
+            padding: 8px 16px;
+            background: #162032;
+            border-bottom: 1px solid #334155;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+        .user-pill {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+        }
+        .user-pill.me { border-color: #3b82f6; color: #93c5fd; }
         #join-screen {
             padding: 28px 24px;
             display: flex;
@@ -92,14 +108,17 @@ html = """
             font-size: 0.92rem;
             line-height: 1.4;
             word-wrap: break-word;
+            white-space: pre-wrap;
         }
-        .msg .sender {
-            display: block;
+        .msg-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
             font-size: 0.72rem;
-            font-weight: 600;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
             opacity: 0.8;
         }
+        .sender { font-weight: 600; }
         .msg.mine {
             align-self: flex-end;
             background: #2563eb;
@@ -158,15 +177,15 @@ html = """
             <span id="status-badge" class="status">Disconnected</span>
         </div>
 
-        <!-- Step A: Ask for username before opening the socket -->
+        <div id="online-bar" class="online-bar"></div>
+
         <div id="join-screen">
             <h2>Pick a username</h2>
             <p>Your name will appear on the messages you send in chat.</p>
-            <input type="text" id="usernameInput" placeholder="e.g. Alex" autocomplete="off" />
+            <input type="text" id="usernameInput" placeholder="e.g. Rihan" autocomplete="off" />
             <button id="joinBtn" onclick="joinChat()">Join Chat</button>
         </div>
 
-        <!-- Step B: Chat room -->
         <div id="chat-screen">
             <ul id="messages"></ul>
             <div class="input-bar">
@@ -182,13 +201,13 @@ html = """
 
         const joinScreen = document.getElementById("join-screen");
         const chatScreen = document.getElementById("chat-screen");
+        const onlineBar = document.getElementById("online-bar");
         const usernameInput = document.getElementById("usernameInput");
         const messageInput = document.getElementById("messageText");
         const sendBtn = document.getElementById("sendBtn");
         const statusBadge = document.getElementById("status-badge");
         const messagesList = document.getElementById("messages");
 
-        // Allow pressing Enter to join or send
         usernameInput.addEventListener("keydown", (e) => {
             if (e.key === "Enter") joinChat();
         });
@@ -210,6 +229,7 @@ html = """
                 statusBadge.textContent = `Online as ${currentUser}`;
                 statusBadge.classList.add("online");
                 joinScreen.style.display = "none";
+                onlineBar.style.display = "flex";
                 chatScreen.style.display = "flex";
                 messageInput.disabled = false;
                 sendBtn.disabled = false;
@@ -217,7 +237,14 @@ html = """
             };
 
             ws.onmessage = (event) => {
-                renderIncoming(event.data);
+                const payload = JSON.parse(event.data);
+                if (payload.type === "chat") {
+                    appendChatMessage(payload);
+                } else if (payload.type === "system") {
+                    appendSystemMessage(payload.text);
+                } else if (payload.type === "users") {
+                    renderOnlineUsers(payload.users);
+                }
             };
 
             ws.onclose = () => {
@@ -237,30 +264,40 @@ html = """
             messageInput.focus();
         }
 
-        function renderIncoming(rawText) {
-            // Backend sends "{user_id}: {data}" or "{user_id} left the chat"
-            const separatorIndex = rawText.indexOf(": ");
-            if (separatorIndex !== -1) {
-                const sender = rawText.slice(0, separatorIndex);
-                const body = rawText.slice(separatorIndex + 2);
-                const isMine = sender === currentUser;
+        function renderOnlineUsers(users) {
+            onlineBar.innerHTML = `<span>Online (${users.length}):</span>`;
+            users.forEach((user) => {
+                const pill = document.createElement("span");
+                pill.className = `user-pill ${user === currentUser ? "me" : ""}`;
+                pill.textContent = user === currentUser ? `${user} (You)` : user;
+                onlineBar.appendChild(pill);
+            });
+        }
 
-                const li = document.createElement("li");
-                li.className = `msg ${isMine ? "mine" : "other"}`;
+        function appendChatMessage({ sender, text, time }) {
+            const isMine = sender === currentUser;
+            const li = document.createElement("li");
+            li.className = `msg ${isMine ? "mine" : "other"}`;
 
-                const senderSpan = document.createElement("span");
-                senderSpan.className = "sender";
-                senderSpan.textContent = isMine ? "You" : sender;
+            const meta = document.createElement("div");
+            meta.className = "msg-meta";
 
-                const bodySpan = document.createElement("span");
-                bodySpan.textContent = body;
+            const senderSpan = document.createElement("span");
+            senderSpan.className = "sender";
+            senderSpan.textContent = isMine ? "You" : sender;
 
-                li.appendChild(senderSpan);
-                li.appendChild(bodySpan);
-                messagesList.appendChild(li);
-            } else {
-                appendSystemMessage(rawText);
-            }
+            const timeSpan = document.createElement("span");
+            timeSpan.textContent = time;
+
+            meta.appendChild(senderSpan);
+            meta.appendChild(timeSpan);
+
+            const bodySpan = document.createElement("div");
+            bodySpan.textContent = text;
+
+            li.appendChild(meta);
+            li.appendChild(bodySpan);
+            messagesList.appendChild(li);
             messagesList.scrollTop = messagesList.scrollHeight;
         }
 
@@ -288,7 +325,8 @@ async def websocket_endpoint(websocket: WebSocket, user_id: str):
     try:
         while True:
             data = await websocket.receive_text()
-            await manager.broadcast(f"{user_id}: {data}")
+            await manager.broadcast_chat(user_id, data)
     except WebSocketDisconnect:
         manager.disconnect(user_id)
-        await manager.broadcast(f"{user_id} left the chat")
+        await manager.broadcast_system(f"{user_id} left the chat")
+        await manager.broadcast_users()
