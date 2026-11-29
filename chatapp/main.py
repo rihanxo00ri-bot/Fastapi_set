@@ -1,10 +1,21 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
 from fastapi.responses import HTMLResponse
 from manger import ConnectionManager
 from webrtc_signaling import handle_webrtc_signal
 
 app = FastAPI()
 manager = ConnectionManager()
+
+#mount static dict
+app.mount('/static',StaticFiles(directory='static'),name='static')
+
+#config the html dict
+
+templates=Jinja2Templates(directory='temp')
+
 
 
 @app.get("/health")
