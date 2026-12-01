@@ -1,60 +1,54 @@
-from datetime import datetime, timedelta,timezone
-import os
-from fastapi import FastAPI , HTTPException, Depends, Header, status
-import jwt
-from pydantic import BaseModel
+from fastapi import FastAPI,HTTPException, Depends,Header 
+import jwt 
+from datetime import datetime,timedelta, timezone
 
-app= FastAPI()
+app = FastAPI()
 
-# Use an enviromnent variable in real app
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "dev-only-secret-change-in-production")
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 15
+SECRET_KEY="mysecret"
+ALGORTHIM="HS256"
 
-# Dummy user for learning (in production, fetch user & verify hashed password from DB)
-DEMO_USER = {"username": "admin", "password": "1234"}
+# step1. create token: means you create 
+
+def create_token(data:dict):
+    payload= data.copy()
+    expire = datetime.now(timezone.utc) + timedelta(minutes=1)
+    payload.update({
+        "exp":expire
+    })
+
+    token = jwt.encode(payload, SECRET_KEY, algorithm=ALGORTHIM)
+    return token
 
 
-class LoginRequest(BaseModel):
-    username:str
-    password:str
+# step2. LOgin API (ToKen gernate)
+@app.post('/login')
+def login(username:str, password:str):
+    if username != "admin" or password != "1234":
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid Username and passweod"
+        )
+    token = create_token({
+        "sub":username}
+    )
 
-
-def create_access_token(subject:str) ->str:
-    now = datetime.now(timezone.utc)   
-    payload={
-        "sub":subject,
-        "iat":now,
-        "exp":now + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    return {
+        "access_token":token
     }
-    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
-def get_current_user(authorization:str |None= Header(default=None)) ->str:
-    if not authorization or not authorization.startswith("Bearer "):
-      raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Missing or malformed Bearer token",
-        )  
-
-    token = authorization.removeprefix("Bearer ").strip()
-
+#step 3 verfiying token
+def verify_token(token:str = Header(None)):
     try:
-        # Explicitly passing `algorithms` is required for signature verification safety
-        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        username = payload.get("sub")
-        if not username:
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Token missing subject",
-            )
-        return username
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token has expired",
+        decode = jwt.decode(token, SECRET_KEY, algorithms=[ALGORTHIM])
+        return decode
+    except:
+        raise  HTTPException(
+            status_code=401,
+            detail= "Invalid or expired Token"
         )
-    except jwt.InvalidTokenError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid token",
-        )
+@app.get("/sceure")
+def secure(user= Depends(verify_token)):
+    return{
+        "message":"secure data Acess",
+        "user" :user
+    }    
