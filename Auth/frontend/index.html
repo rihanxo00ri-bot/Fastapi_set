@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Authentication</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 5px 20px #0001;
+        }
+
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        #result {
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <hr>
+
+    <button onclick="getSecureData()">Access Secure Page</button>
+
+    <button onclick="logout()">Logout</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    let token = sessionStorage.getItem("access_token");
+
+    async function login() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        const response = await fetch("/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            document.getElementById("result").textContent = data.detail;
+            return;
+        }
+
+        token = data.access_token;
+
+        sessionStorage.setItem("access_token", token);
+
+        document.getElementById("result").textContent =
+            "Login successful! Token received.";
+    }
+
+    async function getSecureData() {
+        if (!token) {
+            document.getElementById("result").textContent =
+                "Please login first.";
+            return;
+        }
+
+        const response = await fetch("/secure", {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        document.getElementById("result").textContent =
+            JSON.stringify(data, null, 2);
+    }
+
+    function logout() {
+        sessionStorage.removeItem("access_token");
+        token = null;
+
+        document.getElementById("result").textContent =
+            "Logged out successfully.";
+    }
+</script>
+
+</body>
+</html>

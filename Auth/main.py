@@ -1,11 +1,23 @@
 from fastapi import FastAPI,HTTPException, Depends,Header 
 import jwt 
 from datetime import datetime,timedelta, timezone
+from pydantic import BaseModel
+from fastapi.security import OAuth2PasswordBearer
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+app.mount("/frontend", StaticFiles(directory="frontend", html=True), name="frontend")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
+
 
 SECRET_KEY="mysecret"
 ALGORTHIM="HS256"
+
+
+class LoginUser(BaseModel):
+    username:str
+    password:str
 
 # step1. create token: means you create 
 
@@ -22,14 +34,14 @@ def create_token(data:dict):
 
 # step2. LOgin API (ToKen gernate)
 @app.post('/login')
-def login(username:str, password:str):
-    if username != "admin" or password != "1234":
+def login(credetentias:LoginUser):
+    if credetentias.username != "admin" or credetentias.password != "1234":
         raise HTTPException(
             status_code=401,
             detail="Invalid Username and passweod"
         )
     token = create_token({
-        "sub":username}
+        "sub":credetentias.username}
     )
 
     return {
@@ -37,15 +49,23 @@ def login(username:str, password:str):
     }
 
 #step 3 verfiying token
-def verify_token(token:str = Header(None)):
+def verify_token(token:str = Depends(oauth2_scheme)):
     try:
         decode = jwt.decode(token, SECRET_KEY, algorithms=[ALGORTHIM])
         return decode
-    except:
-        raise  HTTPException(
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(
             status_code=401,
-            detail= "Invalid or expired Token"
+            detail="Your Token is experied",
+             headers={"WWW-Authenticate": "Bearer"}
         )
+    except jwt.InvalidTokenError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid authentication token",
+            headers={"WWW-Authenticate":"Bearer"}
+        )
+       
 @app.get("/sceure")
 def secure(user= Depends(verify_token)):
     return{
