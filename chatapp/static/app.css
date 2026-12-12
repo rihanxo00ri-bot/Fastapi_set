@@ -296,6 +296,73 @@ html, body {
     color: #f8fafc;
 }
 
+.user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-size: 0.78rem;
+}
+
+.user-pill.me {
+    border-color: rgba(155, 176, 255, 0.5);
+    background: rgba(79, 110, 247, 0.22);
+}
+
+.call-mini-btn,
+.call-actions button {
+    border: 0;
+    border-radius: var(--radius-pill);
+    padding: 5px 10px;
+    color: #fff;
+    font: 600 0.72rem var(--font-sans);
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.call-mini-btn {
+    background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.call-mini-btn.video {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.call-mini-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.call-mini-btn:not(:disabled):hover,
+.call-actions button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.call-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.call-actions .btn-accept {
+    background: #059669;
+}
+
+.call-actions .btn-danger {
+    background: #e11d48;
+}
+
+.call-actions .btn-ctrl {
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
 .people-hint {
     font-size: 0.76rem;
     line-height: 1.45;
@@ -790,6 +857,48 @@ html, body {
     color: #fff;
     border-color: rgba(255, 255, 255, 0.28);
     box-shadow: 0 10px 24px var(--accent-glow);
+}
+
+.messages li.msg {
+    display: flex;
+    flex-direction: column;
+}
+
+.messages li.msg.mine {
+    align-self: flex-end;
+    border-radius: 18px 18px 6px 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 10px 24px var(--accent-glow);
+}
+
+.messages li.msg.system {
+    align-self: center;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(15, 23, 42, 0.08);
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--light-muted);
+    font-size: 0.78rem;
+}
+
+.msg-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    opacity: 0.78;
+}
+
+.msg.mine .msg-meta {
+    opacity: 0.9;
+}
+
+.sender {
+    font-weight: 700;
 }
 
 /* Composer */

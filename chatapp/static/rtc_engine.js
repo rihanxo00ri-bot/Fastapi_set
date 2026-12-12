@@ -84,6 +84,9 @@ async function routeIncomingPayload(payload) {
         case "system":
             appendSystem(payload.text);
             break;
+        case "error":
+            appendSystem(payload.message || "The message could not be sent.");
+            break;
         case "users":
             state.onlineUsers = payload.users || [];
             renderOnlineUsers();
