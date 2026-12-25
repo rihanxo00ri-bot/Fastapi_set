@@ -1,12 +1,16 @@
 from fastapi import FastAPI
 
-from pydantic import BaseModel, field_validator, model_validator
+from pydantic import BaseModel, field_validator, model_validator, ConfigDict
 
 
 app = FastAPI()
 
 
 class User(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid"
+    )
     username:str
     password:str
     confirm_password: str 
@@ -29,5 +33,8 @@ class User(BaseModel):
 
 
 @app.post("/")
-def login(user :User) :
-    return f" welcome {user.username} "   
+def login(user: User):
+    print(user)
+    print(user.model_dump())
+
+    return f"welcome {user.username}"
