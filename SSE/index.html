@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Tracking</title>
+</head>
+<body>
+
+    <h2>Live Order Tracking</h2>
+
+    <div id="status">Waiting for updates...</div>
+
+    <progress id="progress" value="0" max="100"></progress>
+
+    <script>
+        const status = document.getElementById("status");
+        const progress = document.getElementById("progress");
+
+        // Establish SSE connection
+        const eventSource = new EventSource("/track-order");
+
+        eventSource.onmessage = function(event) {
+
+            const data = JSON.parse(event.data);
+
+            status.textContent = data.status;
+            progress.value = data.progress;
+
+            console.log("Received:", data);
+
+            if (data.progress === 100) {
+                eventSource.close();
+            }
+        };
+
+        eventSource.onerror = function() {
+            console.log("SSE connection interrupted.");
+        };
+    </script>
+
+</body>
+</html>
